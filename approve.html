@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>입회 인준 서명 · 한국미술협회 부여지부</title>
+<meta name="robots" content="noindex"/>
+<meta property="og:title" content="한국미술협회 부여지부 · 입회 인준 서명"/>
+<meta property="og:description" content="임원용 — 입회 신청서를 확인하고 찬성/반대를 서명해 주세요."/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet"/>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',sans-serif;background:#f0f2f5;color:#1f2933;min-height:100vh}
+button,input{font-family:inherit}
+.wrap{max-width:540px;margin:0 auto;padding:16px 12px 40px}
+.head{background:linear-gradient(135deg,#4a2f7a,#2d6a9f);color:#fff;border-radius:16px;padding:18px;display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.head img{width:52px;height:52px;border-radius:50%;background:#fff;object-fit:contain}
+.head h1{font-size:19px}.head p{font-size:12px;opacity:.85;margin-top:2px}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.05);margin-bottom:12px}
+.muted{font-size:12px;color:#888;line-height:1.6}
+.item{width:100%;text-align:left;background:#fff;border:1.5px solid #e3e8ee;border-radius:12px;padding:14px;margin-top:10px;cursor:pointer;display:flex;align-items:center;gap:10px}
+.item b{font-size:16px}.tag{font-size:11px;border-radius:10px;padding:2px 8px;background:#f3ecff;color:#6b3fb0;font-weight:700;white-space:nowrap}
+.names{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.nm{border:1.5px solid #ddd;background:#fff;border-radius:20px;padding:9px 15px;font-size:15px;cursor:pointer}
+.nm.on{border:2px solid #6b3fb0;background:#f3ecff;font-weight:700}
+.nm:disabled{opacity:.45;cursor:default}
+.in{width:100%;border:1.5px solid #ddd;border-radius:8px;padding:12px;font-size:18px;letter-spacing:4px;text-align:center;margin-top:10px}
+.main{width:100%;border:none;border-radius:10px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;color:#fff;background:#6b3fb0;margin-top:12px}
+.row{display:flex;gap:8px}
+.yes{flex:1;background:#27ae60}.no{flex:1;background:#c0392b}
+.kv{font-size:14px;margin-bottom:6px;display:flex;gap:8px}.kv span{color:#888;min-width:110px;flex:none}.kv div{white-space:pre-wrap}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.thumbs img{width:96px;height:96px;object-fit:cover;border-radius:8px;border:1px solid #eee;cursor:pointer}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:12px;z-index:10}.ov.show{display:flex}
+.box{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:520px}
+.pad{border:2px dashed #b8c4cf;border-radius:12px;position:relative;overflow:hidden;background:#fff}
+.pad canvas{display:block;width:100%;height:200px;touch-action:none}
+.pad .ln{position:absolute;left:18px;right:18px;bottom:36px;border-bottom:1px solid #d5dce3;pointer-events:none}
+.pad .ph{position:absolute;left:0;right:0;top:80px;text-align:center;font-size:13px;color:#8a96a3;pointer-events:none}
+.b{flex:1;height:48px;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;background:#e9edf1;color:#3a4550}
+.b.go{flex:2;color:#fff;background:#6b3fb0}.b.go:disabled{background:#c3b3e0}
+.big{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:20;padding:10px}.big img{max-width:100%;max-height:100%}
+.res{font-size:13px;background:#f7f4fd;border-radius:10px;padding:10px 12px;margin-top:10px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCACDAJsDASIAAhEBAxEB/8QAHQABAAEEAwEAAAAAAAAAAAAAAAECBgcIBAUJA//EADoQAAEDAwMCBAQEBAQHAAAAAAEAAgMEBREGByESMQhBUWETIjJxFEKR0YGhscEWI1LhFTNDVHKS8f/EABwBAQABBQEBAAAAAAAAAAAAAAAEAQMFBgcCCP/EADARAAICAQIEBAQFBQAAAAAAAAABAgMEBREGEiExQVFhcRMiI4EUFVKRoTNCwdHw/9oADAMBAAIRAxEAPwDctERAEREAREQBFBOFHWMoCpFAdlUmRrc9RA+6ArRdbXX600QJqa2JmO+XBW1X7q6GoZPh1F6ha70yP3XqMJS7IlU4OTf/AE62/ZMvdFYB3i2/He+RfqP3XZ2rcTSNzaHUd2heD25Cq65x7ovWaTnVrmnTJL2ZdiLj01bT1MYkglZI09i05X26uOy8EBpx6MqRMoDlCgREQBERAEREARQThQX4GSgD854XCu10t9ppH1NfUxwRsHUepwB/grF3Q3Ws2kqZ8MMjKqvIw2Jpzg+61c1jrbUOqax81xrpTH1ZZEDgNHpx3UqjFnb17I2/QeDsvVPq2fJX5vu/ZGeNa7/Wyic+nsNO6rd2+IT0gFYe1Huzq+8yva+4Oihd+VvkFYR5dnzUkB3DRyspXiVwXY6rp3C2m4EdoV8z831ZyZrhXzPLpKyZxJycvK48hdJy9xcfcrtrLpq+XmcRUNuqHE9iYyB+qyDpzYnVle4GviFHEfzdQJXud1dfdk7K1TAwV9WyMf23/YxMeORyvpHPLHwyVzMehWxFB4cKcOa+ovshH5mhv+y7is8PdilpjHDWvikxw9WXnVbmDs430dPbnb+zMAaR1tqLTVSJbfcJAwuBc1xJBHotndrN2bTqyJlJVuFLcAAOhx+pYn1jsFeLTQPqbRVuuHRy5uADj+SxCTcLNdBgy0tVA/PbBBC8TrqyFvDuWMzT9I4mpcseS514ro/uvI9BAT3zwp9wsY7Ca7OrNOtgq5Aa+nHS/Pd+PzLJjSeQsTOLhJxZxvPwrcHIlj2r5olaIi8kQIiIAignCguxycADugIme2Npe9wa0DJJ8lgnereSK3CWyadkElRy2SUH6fsvj4g91H0Ik09Y5wJCOmeRruR7LW573SkzSOLnk5JKyOJic3zT7HTeE+D1ao5mYuneMf8AL/0fWuq6iuq31NVK6SV7up7nHOV8Tgkk59lSSSeFknZzbWt1jcRUztdFboj87/8AUfRZOdkao7vsdNzcyjAod1z2jH/uhbeitGXvVdwZS22kd0H6pHDDQFsVoLYyw2iNk14P46o7ljhwCsn6bsVusNtjorbTshjY0A9I5J9V2YYB91hr8udnRdEca1vjXMz24Y7+HD07v3Zw7fa6CggbBSUsUTG9gGhczgcBThMKIaXKTk+aXVgYQ8JhThChQ75uPLzWIN8tsaK/Wqa8W2IQ3CEFzulv1hZhIBUSMa+MscAQRghe67HXLmiTtO1C/T8iN9L2a/leTNRvDdXT2jcU0snUz4g+G5h8ituMjIPqtcTYW2jxDNbCwhtQ8TYxwMlbHcho+yvZUueal6Gx8Z315WTVkwW3PBMrRB2RRjTgiIgKZBkYWNd+NdN0npp8NG9puFSOiMZ7A8ErItbMynp3zyOw1jSSStJd3NUSan1jV1fxHGBjy2NueApOJT8Wez7G28H6KtTzeaxfJDq/XyRalZUyVlXJU1UjpJZHFznHzXx+r2CHGOyqjjfI5rWNJc44AHcrPJJdju6iorZdi5ttdJ1ertRwW+njd8EPBmfjgNzz/Jbp6ZsdFYLRBbaCFsbI2gEgcuPqVY/h60hFp/RsFZJGRV1jfiPLh8zc+SydjhYPLvds9vBHDOMdelqOW6YP6cHsvV+LDeylAiiGnBERAEUHPkqZZWRMdJI4NY0FznHsAgK0WAt1fFBorRlzdaqZk1zqh9ToACxnsckLpNE+LvR94u0NuuNDV0Zmd0iVwb0N+/KAy7cdMmq3Yp78Q7oipQ3txnlXz298rj2+rprhSRV1FMyenmb1MkaeCFyMZVW2yRkZM71BS/tWy9ipERUI4RCozwgLA39vUtm28rZKZ4ZUPHSzP2K0ukcXuLnDDnHJWyHi7uk8NFbLdG7EcvWZB64xj+q1uBJOfNZrT4bVt+Z2/gLEVOlq3xm2/wBuhJ88n+CuvaWym/63oaTPDXfEPuAR+6tMkHus3+FGzRz6kmuz2uLoGFjT5DJ/2V/Is5K2zP6/mfg9OutT67Pb3Zs9SRMgp2Qxt6WsaAAvqob2UrXj5yb3e4RQSc4CIUJRUgkhC5NwT2KxZ4pNWVOjdnrndKXPxpMQAjy6/l/uspckghYC8d8T5NiqqQOIayqiy31+cIDztq55KmqlqZSXPkeXOJPmSvm0/OHDg5VJKlp+cfdAeoPhWqZ6jZmxmd5d007WjP2Cyp55CxL4Th07L2Y5/wCg3+gWWhwgJREQAqkjJBHkqkwgNb/F+XCptDunjD+f/Va+9x1Bbm76aH/xfpk/hm5rqcEw/wAf/gWoFytNwt1VNR1FJKyWJ2HDpKzODZF18u/Y7hwNqFF2mxoUvmhvuvvucHgt91tL4TrXJSaVrqyZmPjytMZ9RysI7ebcX3VVfAG0kkdGXf5krgRgLcHSNio9O2KntNH/AMqFoGfUq3n3RceRdzGce61QsX8FXJOUmm/RI7lqlUt+6Z5WKORbEnvyqewPKiVzWNL3uDWjuSsI7372W3TdLPabHO2e5FpBcDxH7q7TRO+ajBbl6jHsvmoQW5dG6O7untDwOjMja2u/7eM8/ssWWvxPh1yjZWWSUQvdycj5R+q1zutfVXWvlrq6Z8skp6i5xyuN9TSStkp0miMNp9X5m1UaLjxhtNbvzPRfSGpLXqi0RXS1VLJoZB+XyPorZ8QNgGo9qbzQuYJOmF0wBGfpGf7LDPguuVUKu5W/rcaclpDSeB3W0FXBHU0stNMMxysLHD1BGFr2XQqLnBeBrObjrHvda7I8dK6Mw1k0RBBZI5uD7FfJvDgfdZa8UmhJ9FbnVw+D0UVY/wCLT4GBjz/nlYm4UcinpV4N7vTXTZygigcC6maIngeRACzUOAAStGvADr9ltvtRo6sc2OCpzLG9zu7/AEwt5eByPNAVIiIAiIgOHd6oUVE+pcwvawZIHoups9RpnUkIrKJlLU/6uB1A+4XfVDGSROjkALXDBBWpG7lJqnarW0t209VTQ2ysf1dIOWj257KVi0K9uCez8CbhUfGk4xltLw9fQ2zp4IIW9MMTIwPJrcL6fKVqxprxN19OWwXWzslbjmYE5/kV3tX4naKOFxgs7ZHjs05/dXZabkp7cpcs0vLjLZx3NixnOc5Vt6x1tp7SlDJU3SviY5oOGNcC4n7LWLVPiQ1LdqR0dtoWWxx/Ow5I/UlYgvV7ul8q3Vd0rZqmUnJ6ncfp2UqjR7G97HsibjaFZJ/V6L+TLO7G/N51GX0Nge+hoiS1x7l4WGZZZJpjNK8vc88ucc5KoaeeMc+SEEAhhBHn7LYKceuiPLBbGy4+NXjx5a1sCTnnsqo2STVDIomFz3nAaBkkrk2m2V92qm0lupJKiVxAAY0n9Vs9sTsY20uhv+qWiSr4dHTnkM9FaycuvHjvJ9fItZedXix3k+vgjv8Awt6Cn0vpuS53GPorK7DugjloGf3WaDjPupiYxjGtY0NaBgADspwM5wtQutldY5y8TRsi6V9jsl3ZizxFbU0W5ukZadrWR3KBpNPLjnPfC82tb6UvGkb5PaLzSSQTQvLSS3h32K9d89JwSrA3Y2n0puJbnwXagibVH6Klow5v6K0Wjy80vd6qwX6jvNC8tnpJmyswcZIOV6V+Hzd+zbjaYgP4lkVziaGTRPdgk+oWr+43hE1TaZXS6YqP+Jw9XZzmtIH8lYtp2x3g0Zem1Fpoq2jqmEEPh5H9wgPTNFh3YrU259zoIKPWGno4BHGAaouHU/3Iz/ZZh59UBKIiAh4BHPZdFrHTFo1XZ5bXd6ds0LxwSOWnyIXfEKMD0VYycXuu5WMnGSlE023Q2Fv1gqZamwt/G0HLufqA9MLD9fQXCgaRXUU9Oc4/zGYXpSQMYIXQah0bpnULcXiz01V/5sBWZx9YnBbWrcz2NrtkElatzzr6mcHqxjyU9TSR0DOfLC3sqdl9vpfosVKw5zwwLk0uz+31O5r/APDlG8t7dUYUv86q/Sya+IKf0s0ctlgvdwmjbR2yqlLzgFrOFl3Qnh1v93DJr7N+Ap38joJLv04W2dnsdqtMYjt1DDTtxjDGgLscD0UK7WLJraC2IGRrtti2rWxZW3+2+m9GUrG0FIx9QBh07mjqcry/oqsD0U4CxM5ym+aT3ZhbLJWS5pPdkN5ClBwi8ngjvkKPt+iqRAR37qgsjJyY2k+7V9EQFIAbwAB9gpyfIKUQBERAEREAUHuiIBgDsFQSfVEQoyqI5afuqkRCqCIiAIiIAiIgCIiAIiID/9k=" alt=""/><div><h1>입회 인준 서명</h1><p>한국미술협회 부여지부 · 임원용</p></div></div>
+  <div id="screen"></div>
+</div>
+<div class="big" id="big" onclick="this.style.display='none'"><img id="bigImg" alt=""/></div>
+<div class="ov" id="signOv"><div class="box">
+  <div style="font-weight:700;font-size:17px;margin-bottom:4px" id="signTitle"></div>
+  <div style="font-size:13px;color:#5f6b76;margin-bottom:12px;line-height:1.5">아래 칸에 서명해 주세요. 서명 완료를 누르면 바로 제출돼요.</div>
+  <div class="pad"><canvas id="cv" width="600" height="260"></canvas><div class="ln"></div><div class="ph" id="ph">여기에 서명하세요</div></div>
+  <div class="row" style="margin-top:12px">
+    <button class="b" id="clr">지우기</button><button class="b" id="cancel">취소</button><button class="b go" id="ok" disabled>서명 완료</button>
+  </div>
+</div></div>
+<script>
+var $=function(id){return document.getElementById(id);};
+var LABEL={name:"성명",birth:"생년월일",gender:"성별",phone:"연락처",address:"주소",email:"이메일",field:"분야",major:"미술 전공 여부",edu:"학력·전공",career:"주요 경력 (전시·수상)",recommender:"추천인"};
+var db=null;
+try{
+  firebase.initializeApp({apiKey:"AIzaSyBEBi64at3QB29qEv0SffRaqxcjhLu137E",authDomain:"buyeo-art.firebaseapp.com",projectId:"buyeo-art",storageBucket:"buyeo-art.firebasestorage.app",messagingSenderId:"854518175306",appId:"1:854518175306:web:91284c53a6e6b8c01578b3"});
+  db=firebase.firestore();
+}catch(e){console.error(e);}
+var COL=function(){return db.collection("art-association");};
+var REF=function(){return COL().doc("applications");};
+function esc(t){var d=document.createElement("div");d.textContent=t==null?"":String(t);return d.innerHTML;}
+function result(rv){
+  var l=rv.approvers||[],n=l.length,y=l.filter(function(a){return a.vote==="찬성";}).length,no=l.filter(function(a){return a.vote==="반대";}).length,st="pending";
+  if(rv.paper) st="approved";
+  else if(rv.rule==="all"){if(no>0)st="rejected";else if(n>0&&y===n)st="approved";}
+  else{if(n>0&&y>n/2)st="approved";else if(n>0&&no>=n/2)st="rejected";}
+  return {state:st,yes:y,no:no,n:n,left:n-y-no};
+}
+function nowStr(){var d=new Date(),z=function(n){return String(n).padStart(2,"0");};return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())+" "+z(d.getHours())+":"+z(d.getMinutes());}
+var apps=[],cur=null,me=null;
+function show(h){$("screen").innerHTML=h;window.scrollTo(0,0);}
+
+function loadList(){
+  if(!db){show('<div class="card">서버에 연결되지 않았어요. 인터넷 연결을 확인하고 다시 열어 주세요.</div>');return;}
+  show('<div class="card muted">불러오는 중…</div>');
+  REF().get().then(function(s){
+    try{apps=s.exists?JSON.parse(s.data().data||"[]"):[];}catch(e){apps=[];}
+    var open=apps.filter(function(a){return a.type==="join"&&a.review&&a.status==="review";});
+    if(!open.length){show('<div class="card"><b>지금 인준할 신청서가 없어요.</b><div class="muted" style="margin-top:6px">사무국에서 인준을 요청하면 여기에 나타나요.</div></div>');return;}
+    var h='<div class="card"><b>인준할 입회 신청서</b><div class="muted">신청서를 눌러 내 이름을 고르고, 서명 비밀번호를 넣어 주세요.</div>';
+    open.forEach(function(a){var r=result(a.review);
+      h+='<button class="item" onclick="pick('+a.id+')"><div style="flex:1"><b>'+esc(a.values.name)+'</b><div class="muted">'+esc(a.values.field||"")+' · '+esc(a.values.major||"")+' · 신청 '+esc((a.sign&&a.sign.at||"").slice(0,10))+'</div></div><span class="tag">서명 '+(r.yes+r.no)+'/'+r.n+'</span></button>';});
+    show(h+'</div>');
+  }).catch(function(e){show('<div class="card">불러오지 못했어요: '+esc(e.message)+'</div>');});
+}
+function pick(id){
+  cur=apps.find(function(a){return a.id===id;});me=null;
+  var rv=cur.review,h='<div class="card"><b>'+esc(cur.values.name)+'</b> 님 입회 신청<div class="muted" style="margin-top:4px">인준 기준: '+(rv.rule==="all"?"비전공자 — 임원 전원 찬성":"전공자 — 임원 과반수 찬성")+'</div>';
+  h+='<div style="margin-top:14px;font-weight:700;font-size:14px">내 이름을 골라 주세요</div><div class="names">';
+  rv.approvers.forEach(function(a,i){h+='<button class="nm" id="nm'+i+'" '+(a.sign?'disabled':'')+' onclick="selMe('+i+')">'+esc(a.name)+(a.sign?' ✓':'')+'</button>';});
+  h+='</div><input class="in" id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="서명 비밀번호"/>';
+  h+='<div class="muted" style="margin-top:6px">비밀번호를 모르면 사무국에 물어봐 주세요. (보통 휴대폰 번호 뒤 4자리)</div>';
+  h+='<button class="main" onclick="enter()">신청서 보기</button><button class="main" style="background:#e9edf1;color:#3a4550" onclick="loadList()">← 목록으로</button></div>';
+  show(h);
+}
+function selMe(i){me=i;cur.review.approvers.forEach(function(_,j){var b=$("nm"+j);if(b)b.classList.toggle("on",j===i);});}
+function enter(){
+  if(me===null){alert("내 이름을 먼저 골라 주세요.");return;}
+  var a=cur.review.approvers[me];
+  if(String($("pin").value).trim()!==String(a.pin||"")){alert("서명 비밀번호가 맞지 않아요.");return;}
+  var v=cur.values,h='<div class="card"><div class="muted">'+esc(a.role)+' '+esc(a.name)+' 님</div><b style="font-size:17px">입회원서 · '+esc(v.name)+'</b><div style="margin-top:12px">';
+  Object.keys(LABEL).forEach(function(k){if(v[k])h+='<div class="kv"><span>'+LABEL[k]+'</span><div>'+esc(v[k])+'</div></div>';});
+  h+='</div>';
+  if((cur.files||[]).length){h+='<div style="margin-top:10px;font-weight:700;font-size:13px">첨부 자료 <span class="muted">(눌러서 크게 보기)</span></div><div class="thumbs" id="thumbs"></div>';}
+  var r=result(cur.review);
+  h+='<div class="res">지금까지: 찬성 '+r.yes+' · 반대 '+r.no+' · 미서명 '+r.left+' (임원 '+r.n+'명)</div>';
+  h+='<div style="margin-top:16px;font-weight:700">이 신청에 대해</div><div class="row"><button class="main yes" onclick="vote(\'찬성\')">👍 찬성</button><button class="main no" onclick="vote(\'반대\')">반대</button></div>';
+  h+='<button class="main" style="background:#e9edf1;color:#3a4550" onclick="loadList()">← 목록으로</button></div>';
+  show(h);
+  (cur.files||[]).forEach(function(f){COL().doc(f.key).get().then(function(s){if(!s.exists)return;var im=document.createElement("img");im.src=s.data().img;im.onclick=function(){$("bigImg").src=im.src;$("big").style.display="flex";};$("thumbs").appendChild(im);}).catch(function(){});});
+}
+var myVote=null;
+function vote(x){
+  myVote=x;
+  if(!confirm(cur.values.name+" 님의 입회에 '"+x+"'로 서명할까요?\n서명한 뒤에는 바꿀 수 없어요."))return;
+  $("signTitle").textContent=x+" 서명 · "+cur.review.approvers[me].name;clearPad();$("signOv").classList.add("show");
+}
+// 서명 칸
+var cv=$("cv"),g=cv.getContext("2d"),drawing=false,ink=false,busy=false;
+function pt(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*(cv.width/r.width),y:(e.clientY-r.top)*(cv.height/r.height)};}
+cv.addEventListener("pointerdown",function(e){e.preventDefault();var p=pt(e);g.lineWidth=5;g.lineCap="round";g.lineJoin="round";g.strokeStyle="#14213d";g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x+0.1,p.y+0.1);g.stroke();drawing=true;ink=true;$("ph").style.display="none";$("ok").disabled=false;try{cv.setPointerCapture(e.pointerId);}catch(err){}});
+cv.addEventListener("pointermove",function(e){if(!drawing)return;var p=pt(e);g.lineTo(p.x,p.y);g.stroke();});
+["pointerup","pointercancel"].forEach(function(t){cv.addEventListener(t,function(){drawing=false;});});
+function clearPad(){g.clearRect(0,0,cv.width,cv.height);ink=false;$("ph").style.display="";$("ok").disabled=true;}
+$("clr").onclick=clearPad;
+$("cancel").onclick=function(){if(!busy)$("signOv").classList.remove("show");};
+$("ok").onclick=function(){
+  if(!ink||busy)return;busy=true;$("ok").disabled=true;$("ok").textContent="제출 중…";
+  var name=cur.review.approvers[me].name,id=cur.id,key="revsign_"+id+"_"+Date.now(),final=null;
+  COL().doc(key).set({img:cv.toDataURL("image/png"),ts:Date.now()}).then(function(){
+    return db.runTransaction(function(tx){return tx.get(REF()).then(function(s){
+      var list=JSON.parse(s.data().data||"[]");
+      var a=list.find(function(x){return x.id===id;});
+      if(!a||!a.review) throw new Error("신청서를 찾지 못했어요");
+      if(a.status!=="review") throw new Error("이 신청서는 인준이 이미 끝났어요");
+      var p=a.review.approvers.find(function(x){return x.name===name;});
+      if(!p) throw new Error("인준 임원 명단에 이름이 없어요");
+      if(p.sign) throw new Error("이미 서명하셨어요");
+      p.vote=myVote;p.sign={imgKey:key,at:nowStr(),device:/Mobi|Android|iPhone/i.test(navigator.userAgent)?"휴대폰":"컴퓨터"};
+      var r=result(a.review);final=r;
+      if(r.state==="approved")a.status="approved";else if(r.state==="rejected")a.status="rejected";
+      tx.set(REF(),{data:JSON.stringify(list)});
+    });});
+  }).then(function(){
+    busy=false;$("ok").textContent="서명 완료";$("signOv").classList.remove("show");
+    var msg=final.state==="approved"?"<b>인준 기준을 채워 인준이 완료됐어요.</b>":final.state==="rejected"?"<b>인준 기준을 채우지 못해 부결됐어요.</b>":"다른 임원들의 서명을 기다리고 있어요.";
+    show('<div class="card" style="text-align:center;padding:34px 16px"><div style="font-size:46px">✅</div><div style="font-size:18px;font-weight:700;margin:10px 0 6px">서명이 제출됐어요</div><div class="muted">'+esc(cur.values.name)+' 님 입회 · '+esc(myVote)+'</div><div class="res">찬성 '+final.yes+' · 반대 '+final.no+' · 미서명 '+final.left+'<br>'+msg+'</div><button class="main" onclick="loadList()">다른 신청서 보기</button></div>');
+  }).catch(function(e){
+    busy=false;$("ok").disabled=false;$("ok").textContent="서명 완료";
+    COL().doc(key).delete().catch(function(){});
+    alert("제출하지 못했어요: "+e.message);
+  });
+};
+loadList();
+</script>
+</body>
+</html>
